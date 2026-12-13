@@ -1,1 +1,6 @@
 |S_30| = 12771274
+E=40 K=30 |S_K|=12771274 checked=13077784576 maxsteps=550 fails=0
+
+real	15m2.361s
+user	58m58.219s
+sys	0m0.449s
