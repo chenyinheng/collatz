@@ -1,3 +1,4 @@
 .claude/ALLOW_STOP
 *.o
 src/*.bin
+src/__pycache__/

@@ -1,0 +1,3 @@
+type II gadget parameters found for excluded primes < 5*10^5
+N=7 k=1 j=1: all 42 classes ok
+N=7 k=2 j=0: all 28 classes ok

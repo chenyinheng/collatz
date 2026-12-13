@@ -1,0 +1,5 @@
+q=3 N=7 k=1 j=1: all 42 classes ok
+q=3 N=5 k=1 j=1: all 30 classes ok
+q=5 N=3 k=1 j=1: all 30 classes ok
+q=5 N=7 k=1 j=1: all 70 classes ok
+q=5 N=9 k=0 j=0: all 9 classes ok
