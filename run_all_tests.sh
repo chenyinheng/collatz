@@ -36,4 +36,5 @@ run python3 src/fivex_limit.py                          # 結果 15′
 run bash -c "./src/cycles_5x1.bin 11 2>/dev/null | sort > /tmp/c5a.txt; ./src/cycles_5x1_mitm.bin 1 11 | sort > /tmp/c5b.txt; diff /tmp/c5a.txt /tmp/c5b.txt && python3 src/verify_cycles_5x1.py /tmp/c5b.txt"   # 結果 16
 run python3 src/rate_Sk.py 1000                        # 結果 17
 run ./src/rate_Sk.bin 10000                             # 結果 17（應為 9483.0388797…）
+run python3 src/test_cycle_lemma_Sk.py                  # 結果 17(e)
 echo "ALL TESTS PASSED"
