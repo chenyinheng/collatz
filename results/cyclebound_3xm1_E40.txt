@@ -1,0 +1,11 @@
+undecidable (gamma rational?) 1
+known cycle M=5: (l,k)=(3,2), min denominator in [gamma,alpha) = (3, 2)
+known cycle M=17: (l,k)=(11,7), min denominator in [gamma,alpha) = (11, 7)
+E=40: L=(8934077, 5636775) R=(301994, 190537) mediant=(9236071, 5827312)
+  [OK] det
+  [OK] L < gamma: p0 ln2 < q0 ln(3-1/M)
+  [OK] gamma < m: q ln(3-1/M) < p ln2
+  [OK] m < alpha: p ln2 < q ln3
+  [OK] alpha < R: q1 ln3 < p1 ln2
+  [OK] q(alpha-gamma) < 1 (so p = ceil(q gamma))
+CERTIFIED 3x-1 E=40: any cycle with min odd element > 2^40 has k >= 5827312, l >= 9236071

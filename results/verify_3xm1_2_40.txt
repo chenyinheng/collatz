@@ -1,0 +1,6 @@
+|S_30|=12771274
+3x-1: E=40 K=30 checked=13077784576 cycle-minima-hit=3 err=0 maxsteps=544
+
+real	15m5.393s
+user	59m7.196s
+sys	0m0.208s
