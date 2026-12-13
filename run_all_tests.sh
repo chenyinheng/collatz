@@ -41,4 +41,6 @@ run python3 src/test_classes_prime.py                    # 結果 18
 run python3 src/test_classes_all_moduli.py quick          # 結果 19（N = 7）
 run python3 src/test_tree_types_a1.py                    # 結果 20
 run python3 src/tree_types_a1_certify.py 6 78/100         # 結果 20（k = 6 證書）
+run python3 src/test_classes_qx1.py 3                     # 結果 21（q = 3）
+run python3 src/test_wieferich_qx1.py 20000             # 結果 22
 echo "ALL TESTS PASSED"
