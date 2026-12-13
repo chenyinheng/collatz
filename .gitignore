@@ -1,0 +1,3 @@
+.claude/ALLOW_STOP
+*.o
+src/*.bin
