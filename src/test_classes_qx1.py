@@ -22,7 +22,7 @@ def factor(n):
             if p not in f: f.append(p)
             n //= p
         p += 2
-    return [x for x in f if x != q]
+    return [x for x in f if q % x != 0]
 def dlog2(u, mod3):  # 2^x ≡ u (mod mod3)，x ∈ [0, φ)
     phi = OQ*mod3//q; x, v = 0, 1
     while v != u % mod3:
@@ -152,13 +152,18 @@ def check(N, k, j):
     print(f"q={q} N={N} k={k} j={j}: all {cnt} classes ok" + (f" ({partial[0]} by exact identity + 3000-step partial simulation)" if partial[0] else ""))
 
 OQ = ordmod(2, q)
-assert pow(2, q-1, q*q) != 1, "q must not be a Wieferich prime"
+from math import gcd
+assert q % 2 == 1 and q > 1 and gcd(q, (2**OQ - 1)//q) == 1, "q must be odd and non-Wieferich: gcd(q, (2^o-1)/q) = 1"
 assert ordmod(2, q*q) == OQ*q
 tests = {5: [(3,1,1),(7,1,1),(9,0,0),(11,0,0),(21,0,0),(13,0,0)],
          11: [(3,1,1),(5,0,0),(7,0,0)],
          13: [(3,1,0),(5,0,0)],
          3: [(7,1,1),(5,1,1)],
-         7: [(3,1,1),(5,1,0),(9,0,0),(15,0,0),(127,0,0)]}[q]
+         7: [(3,1,1),(5,1,0),(9,0,0),(15,0,0),(127,0,0)],
+         9: [(5,1,1),(7,1,0),(73,0,0)],
+         15: [(7,1,1),(11,0,0),(31,0,0)],
+         25: [(3,1,1),(11,0,0)],
+         33: [(5,1,1),(7,0,0)]}[q]
 if len(sys.argv) > 2:  # optional: a single N (with k = j = 0)
     tests = [(int(sys.argv[2]), 0, 0)]
 for N, k, j in tests:

@@ -1,0 +1,99 @@
+q=  3 o=  2 g=  1 reach(<= 3000)=  3000 other forms (A>=2)=  2958
+q=  5 o=  4 g=  1 reach(<= 3000)=   137 other forms (A>=2)=   107
+q=  7 o=  3 g=  1 reach(<= 3000)=    60 other forms (A>=2)=    30
+q=  9 o=  6 g=  1 reach(<= 3000)=    57 other forms (A>=2)=    33
+q= 11 o= 10 g=  1 reach(<= 3000)=    21 other forms (A>=2)=     3
+q= 13 o= 12 g=  1 reach(<= 3000)=    16 other forms (A>=2)=     0
+q= 15 o=  4 g=  1 reach(<= 3000)=    41 other forms (A>=2)=    17
+q= 17 o=  8 g=  1 reach(<= 3000)=    32 other forms (A>=2)=    12
+q= 19 o= 18 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q= 21 o=  6 g=  3 reach(<= 3000)=    26 other forms (A>=2)=     0  <-- obstructed: all reachers have the form 2^a or 2^a(2^e-1)/q (consistent)
+q= 23 o= 11 g=  1 reach(<= 3000)=    18 other forms (A>=2)=     0
+q= 25 o= 20 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q= 27 o= 18 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q= 29 o= 28 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q= 31 o=  5 g=  1 reach(<= 3000)=    32 other forms (A>=2)=    11
+q= 33 o= 10 g=  1 reach(<= 3000)=    27 other forms (A>=2)=     8
+q= 35 o= 12 g=  1 reach(<= 3000)=    17 other forms (A>=2)=     0
+q= 37 o= 36 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q= 39 o= 12 g=  3 reach(<= 3000)=    17 other forms (A>=2)=     0  <-- obstructed: all reachers have the form 2^a or 2^a(2^e-1)/q (consistent)
+q= 41 o= 20 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q= 43 o= 14 g=  1 reach(<= 3000)=    15 other forms (A>=2)=     0
+q= 45 o= 12 g=  1 reach(<= 3000)=    18 other forms (A>=2)=     0
+q= 47 o= 23 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q= 49 o= 21 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q= 51 o=  8 g=  1 reach(<= 3000)=    24 other forms (A>=2)=     0
+q= 53 o= 52 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q= 55 o= 20 g=  5 reach(<= 3000)=    12 other forms (A>=2)=     0  <-- obstructed: all reachers have the form 2^a or 2^a(2^e-1)/q (consistent)
+q= 57 o= 18 g=  3 reach(<= 3000)=    12 other forms (A>=2)=     0  <-- obstructed: all reachers have the form 2^a or 2^a(2^e-1)/q (consistent)
+q= 59 o= 58 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q= 61 o= 60 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q= 63 o=  6 g=  1 reach(<= 3000)=    26 other forms (A>=2)=     8
+q= 65 o= 12 g=  1 reach(<= 3000)=    25 other forms (A>=2)=     7
+q= 67 o= 66 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q= 69 o= 22 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q= 71 o= 35 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q= 73 o=  9 g=  1 reach(<= 3000)=    21 other forms (A>=2)=     0
+q= 75 o= 20 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q= 77 o= 30 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q= 79 o= 39 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q= 81 o= 54 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q= 83 o= 82 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q= 85 o=  8 g=  1 reach(<= 3000)=    24 other forms (A>=2)=     0
+q= 87 o= 28 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q= 89 o= 11 g=  1 reach(<= 3000)=    20 other forms (A>=2)=     0
+q= 91 o= 12 g=  1 reach(<= 3000)=    19 other forms (A>=2)=     0
+q= 93 o= 10 g=  1 reach(<= 3000)=    21 other forms (A>=2)=     0
+q= 95 o= 36 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q= 97 o= 48 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q= 99 o= 30 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=101 o=100 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=103 o= 51 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=105 o= 12 g=  3 reach(<= 3000)=    19 other forms (A>=2)=     0  <-- obstructed: all reachers have the form 2^a or 2^a(2^e-1)/q (consistent)
+q=107 o=106 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=109 o= 36 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=111 o= 36 g=  3 reach(<= 3000)=    12 other forms (A>=2)=     0  <-- obstructed: all reachers have the form 2^a or 2^a(2^e-1)/q (consistent)
+q=113 o= 28 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=115 o= 44 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=117 o= 12 g=  1 reach(<= 3000)=    19 other forms (A>=2)=     0
+q=119 o= 24 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=121 o=110 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=123 o= 20 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=125 o=100 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=127 o=  7 g=  1 reach(<= 3000)=    23 other forms (A>=2)=     6
+q=129 o= 14 g=  1 reach(<= 3000)=    23 other forms (A>=2)=     6
+q=131 o=130 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=133 o= 18 g=  1 reach(<= 3000)=    13 other forms (A>=2)=     0
+q=135 o= 36 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=137 o= 68 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=139 o=138 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=141 o= 46 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=143 o= 60 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=145 o= 28 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=147 o= 42 g=  3 reach(<= 3000)=    12 other forms (A>=2)=     0  <-- obstructed: all reachers have the form 2^a or 2^a(2^e-1)/q (consistent)
+q=149 o=148 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=151 o= 15 g=  1 reach(<= 3000)=    16 other forms (A>=2)=     0
+q=153 o= 24 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=155 o= 20 g=  5 reach(<= 3000)=    12 other forms (A>=2)=     0  <-- obstructed: all reachers have the form 2^a or 2^a(2^e-1)/q (consistent)
+q=157 o= 52 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=159 o= 52 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=161 o= 33 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=163 o=162 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=165 o= 20 g=  5 reach(<= 3000)=    12 other forms (A>=2)=     0  <-- obstructed: all reachers have the form 2^a or 2^a(2^e-1)/q (consistent)
+q=167 o= 83 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=169 o=156 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=171 o= 18 g=  3 reach(<= 3000)=    13 other forms (A>=2)=     0  <-- obstructed: all reachers have the form 2^a or 2^a(2^e-1)/q (consistent)
+q=173 o=172 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=175 o= 60 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=177 o= 58 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=179 o=178 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=181 o=180 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=183 o= 60 g=  3 reach(<= 3000)=    12 other forms (A>=2)=     0  <-- obstructed: all reachers have the form 2^a or 2^a(2^e-1)/q (consistent)
+q=185 o= 36 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=187 o= 40 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=189 o= 18 g=  1 reach(<= 3000)=    14 other forms (A>=2)=     0
+q=191 o= 95 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=193 o= 96 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=195 o= 12 g=  3 reach(<= 3000)=    20 other forms (A>=2)=     0  <-- obstructed: all reachers have the form 2^a or 2^a(2^e-1)/q (consistent)
+q=197 o=196 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
+q=199 o= 99 g=  1 reach(<= 3000)=    12 other forms (A>=2)=     0
