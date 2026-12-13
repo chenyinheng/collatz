@@ -1,0 +1,69 @@
+== python3 src/test_cyclebound.py
+checked 237 cycles; bad = 0 undecided(iv) = 43 k == bound: 120
+== python3 src/certify_cycle_bound.py
+  [OK] beta < R  : q1 ln(3+1/M) < p1 ln2
+  [OK] q*(beta-alpha) < 1 (so p = ceil(q alpha))
+CERTIFIED E=71: L=103768467013/65470613321, R=10439860591/6586818670, mediant=114208327604/72057431991 => k >= 72057431991, l >= 114208327604
+== python3 src/residue_descent.py
+test4 k=5 B=9.600 OK
+test4 k=10 B=49.231 OK
+test4 k=20 B=50.513 OK
+== ./src/verify_sieve.bin 30 20
+|S_20| = 27328
+E=30 K=20 |S_K|=27328 checked=27983872 maxsteps=395 fails=0
+== python3 src/backward_mod3.py
+h=5: |A_h|=132/243 = 0.5432, max c/2^j = 6.594  (brute check OK)
+h=6: |A_h|=394/729 = 0.5405, max c/2^j = 10.391  (brute check OK)
+h=7: |A_h|=1174/2187 = 0.5368, max c/2^j = 16.086  (brute check OK)
+== python3 src/B_rigorous.py 301993 40
+K=301993: rigorous max B_j <= 1.082419e+10 (at j=251486); < 2^40: True
+== python3 src/test_poly_lemma.py
+odd-run lemma OK on 22528 cases
+== python3 src/test_divergence_x2p1.py
+k=32: all closed forms and parities verified; T^(9k)(f_k) = f_(2k)
+k=64: all closed forms and parities verified; T^(9k)(f_k) = f_(2k)
+k=128: all closed forms and parities verified; T^(9k)(f_k) = f_(2k)
+== python3 src/test_frobenius_lift.py
+p=x^2+1: max degree in 20000 steps = 6932
+p=x^4+1: max degree in 20000 steps = 9928
+p=x^8+1: max degree in 20000 steps = 12296
+== ./src/coef_stopping.bin 100000000
+N=100000000 bad=0 err=0 max_tau=376
+== ./src/coef_sieve.bin 10825000000 30
+|S_30|=12771274
+N=10825000000 K=30 checked=128754519 bad=0 err=0 max_tau=447
+== python3 src/tree_lower_bound.py
+X=1e+09: live nodes=9673, bound=201.4, ok=True
+S_min(0.33) in [1.001540769086234669040266972279646172884686832392697917, 1.00154076908623466904026697227964617288468683239271128]  >= 1: True
+kappa in [0.3671217030148600216645857981017867893721404517864844019, 0.3671217030148600216645857981017867893721404517864870747]
+== python3 src/test_tree_types.py
+X=1e+06: live=317  bound=36.9
+X=1e+08: live=3087  bound=280.1
+X=1e+10: live=29450  bound=2124.9
+== python3 src/tree_types_certify_np.py 4 44/100
+float growth 1.027205
+CERTIFIED k=4 c=44/100: 54 types x 3 lifts, min margin 2.539e-03; kappa(5) >= 0.171745
+== ./src/verify_3xm1.bin 30 20
+|S_20|=27328
+3x-1: E=30 K=20 checked=27983872 cycle-minima-hit=3 err=0 maxsteps=409
+== python3 src/cyclebound_3xm1.py 40
+  [OK] alpha < R: q1 ln3 < p1 ln2
+  [OK] q(alpha-gamma) < 1 (so p = ceil(q gamma))
+CERTIFIED 3x-1 E=40: any cycle with min odd element > 2^40 has k >= 5827312, l >= 9236071
+== python3 src/test_density.py
+k=15: #{n<=X: sigma>k} = 79042, bound = 80384.8, ratio actual/X = 0.03952, |S_k|/2^k = 0.03952
+k=20: #{n<=X: sigma>k} = 52106, bound = 79502.5, ratio actual/X = 0.02605, |S_k|/2^k = 0.02606
+k=30: #{n<=X: sigma>k} = 23637, bound = 12795287.0, ratio actual/X = 0.01182, |S_k|/2^k = 0.01189
+== python3 src/test_2adic.py
+isometry v2(Q(x)-Q(y)) = v2(x-y) OK
+conjugacy Q∘U = shift∘Q OK
+periodic point formula OK for all 2046 words of length <= 10; positive integer periodic points: [1, 2]
+== python3 src/test_classes_reach1.py
+all classes mod 2^k (k <= 12) contain a constructed n reaching 1; max m used: 177147
+== python3 src/test_classes_2k3j.py
+every class mod 2^k 3^j (k<=6, j<=4) has a constructed reacher; 15246 classes
+ALL TESTS PASSED
+
+real	1m30.724s
+user	1m38.982s
+sys	0m0.364s

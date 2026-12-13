@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# 重跑所有快速測試與證書（長時間的驗證程式只跑小參數版本）。任何失敗即停止。
+set -euo pipefail
+cd "$(dirname "$0")"
+gcc -O3 -fopenmp -o src/verify_sieve.bin src/verify_sieve.c
+gcc -O3 -fopenmp -o src/coef_sieve.bin src/coef_sieve.c
+gcc -O3 -fopenmp -o src/coef_stopping.bin src/coef_stopping.c
+gcc -O3 -fopenmp -o src/verify_3xm1.bin src/verify_3xm1.c
+gcc -O2 -o src/cycles_3xd.bin src/cycles_3xd.c
+run() { echo "== $*"; "$@" | tail -3; }
+run python3 src/test_cyclebound.py                      # 結果 1
+run python3 src/certify_cycle_bound.py                  # 結果 1, 3
+run python3 src/residue_descent.py                      # 結果 2
+run ./src/verify_sieve.bin 30 20                        # 結果 3（小參數）
+run python3 src/backward_mod3.py                        # 結果 4
+run python3 src/B_rigorous.py 301993 40                 # 結果 5
+run python3 src/test_poly_lemma.py                      # 結果 6
+run python3 src/test_divergence_x2p1.py                 # 結果 7
+run python3 src/test_frobenius_lift.py                  # 結果 7'
+run ./src/coef_stopping.bin 100000000                   # 結果 8（小參數）
+run ./src/coef_sieve.bin 10825000000 30                 # 結果 9（小參數）
+run python3 src/tree_lower_bound.py                     # 結果 10
+run python3 src/test_tree_types.py                      # 結果 10'
+run python3 src/tree_types_certify_np.py 4 44/100       # 結果 10'
+run ./src/verify_3xm1.bin 30 20                         # 結果 11（小參數）
+run python3 src/cyclebound_3xm1.py 40                   # 結果 11
+run python3 src/test_density.py                         # 結果 12
+run python3 src/test_2adic.py                           # 結果 13
+run python3 src/test_classes_reach1.py                  # 結果 14
+run python3 src/test_classes_2k3j.py                    # 結果 14'
+echo "ALL TESTS PASSED"
