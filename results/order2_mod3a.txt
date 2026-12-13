@@ -1,0 +1,1 @@
+order of 2 mod 3^a = 2*3^(a-1) for a<=12
