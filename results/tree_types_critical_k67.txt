@@ -1,0 +1,8 @@
+/home/user/collatz/src/tree_types_np.py:20: RuntimeWarning: overflow encountered in power
+  w = (3.0 / 2.0**A)**c / (1 - 2.0**(-c*P))
+k=6: critical c ≈ 0.47015
+k=7: critical c ≈ 0.47710
+
+real	1m23.765s
+user	1m21.505s
+sys	0m1.826s

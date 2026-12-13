@@ -1,0 +1,8 @@
+/home/user/collatz/src/tree_types_np.py:20: RuntimeWarning: overflow encountered in power
+  w = (3.0 / 2.0**A)**c / (1 - 2.0**(-c*P))
+float growth 1.016511
+CERTIFIED k=7 c=47/100: 1458 types x 3 lifts, min margin 1.016e-03; kappa(5) >= 0.140033
+
+real	0m42.279s
+user	0m41.663s
+sys	0m0.480s
