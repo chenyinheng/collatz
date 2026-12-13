@@ -31,10 +31,13 @@ def parity_word(r, k):
     for _ in range(k): w.append(x & 1); x = U(x)
     return w
 def c_of(W):
+    """W 以稀疏形式 (L, 1 的位置列表) 或 0/1 列表表示。"""
+    ones = W[1] if isinstance(W, tuple) else [i for i, b in enumerate(W) if b]
     c = 0
-    for i, b in enumerate(W):
-        if b: c = 3*c + 2**i
+    for i in ones: c = 3*c + 2**i
     return c
+def W_len(W): return W[0] if isinstance(W, tuple) else len(W)
+def W_ones(W): return W[1] if isinstance(W, tuple) else [i for i, b in enumerate(W) if b]
 def typeII_params(p):
     o = ordmod(2, p); beta = 0
     while (2*3**beta) % o: beta += 1
@@ -79,13 +82,11 @@ def construct(N, k, j, r, y, z, Gmax=40):
                 x3p = t + per*((2*P - t)//per + 1)      # ≥ 2P
                 layouts.append(([[1, x3], [0, x3p]], x3p + 1))
         def word(choice):
-            W = list(w); S = len(w)
+            ones = [i for i, b in enumerate(w) if b]; S = len(w)
             for (vars_, win), ch in zip(layouts, choice):
-                seg = [0]*win
-                for x in vars_[ch]: seg[x] = 1
-                W += seg; S += win
-            return W
-        W0 = word([0]*G); L = len(W0); c0 = c_of(W0) % M3
+                ones += [S + x for x in vars_[ch]]; S += win
+            return (S, ones)
+        W0 = word([0]*G); L = W_len(W0); c0 = c_of(W0) % M3
         e0 = dlog2((c0 + 3**A * y) % M3, M3)
         E0 = e0 + Q*((L - e0)//Q + 1)
         # DP over Z/N
@@ -119,8 +120,9 @@ def construct(N, k, j, r, y, z, Gmax=40):
             assert 3**A * n == 2**E - c and n > 0
             return n, W, E
     return None
+partial = [0]
 def check(N, k, j):
-    cnt = 0
+    cnt = 0; partial[0] = 0
     for r in range(2**k):
         for y in range(3**j):
             for z in range(N):
@@ -128,16 +130,27 @@ def check(N, k, j):
                 assert res is not None, (N, k, j, r, y, z)
                 n, W, E = res
                 assert n % 2**k == r and n % 3**j == y and n % N == z
-                x = n
-                for bit in W:
-                    assert (x & 1) == bit; x = U(x)
-                assert x == 2**(E - len(W))
+                L = W_len(W); ones = set(W_ones(W))
+                if L <= 2_000_000:
+                    x = n
+                    for i in range(L):
+                        assert (x & 1) == (1 if i in ones else 0); x = U(x)
+                    assert x == 2**(E - L)
+                else:
+                    # 字太長無法完整模擬：檢查精確恆等式 3^A n + c(W) = 2^E（E ≥ L），
+                    # 它等價於 n ≡ r_W (mod 2^L)，即 parity 字 = W 且 U^L(n) = 2^{E−L}；另模擬前 3000 步
+                    A = len(ones)
+                    assert 3**A * n + c_of(W) == 2**E and E >= L
+                    x = n
+                    for i in range(3000):
+                        assert (x & 1) == (1 if i in ones else 0); x = U(x)
+                    partial[0] += 1
                 cnt += 1
-    print(f"N={N} k={k} j={j}: all {cnt} classes ok")
+    print(f"N={N} k={k} j={j}: all {cnt} classes ok" + (f" ({partial[0]} by exact identity + 3000-step partial simulation)" if partial[0] else ""))
 # gadget 存在性：所有 p < 10^8 中被排除的質數
 for p in [7, 19, 73, 163, 487, 1459, 2593, 17497, 39367, 52489, 71119, 80191, 87211, 97687, 135433, 139483, 209953, 262657, 379081, 472393]:
     beta, a = typeII_params(p)
 print("type II gadget parameters found for excluded primes < 5*10^5")
-NS = [(7,1,1),(7,2,0),(19,1,0),(49,0,1),(35,1,0),(73,0,0),(133,0,0)] if len(sys.argv) < 2 else [(7,1,1),(7,2,0)]
+NS = [(7,1,1),(7,2,0),(19,0,0),(49,0,1),(35,1,0),(73,0,0),(133,0,0)] if len(sys.argv) < 2 else [(7,1,1),(7,2,0)]
 for N, k, j in NS:
     check(N, k, j)

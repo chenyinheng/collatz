@@ -39,4 +39,6 @@ run ./src/rate_Sk.bin 10000                             # 結果 17（應為 948
 run python3 src/test_cycle_lemma_Sk.py                  # 結果 17(e)
 run python3 src/test_classes_prime.py                    # 結果 18
 run python3 src/test_classes_all_moduli.py quick          # 結果 19（N = 7）
+run python3 src/test_tree_types_a1.py                    # 結果 20
+run python3 src/tree_types_a1_certify.py 6 78/100         # 結果 20（k = 6 證書）
 echo "ALL TESTS PASSED"

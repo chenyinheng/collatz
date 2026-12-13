@@ -1,0 +1,2 @@
+float growth 1.002680
+CERTIFIED k=7 c=80/100: 1458 types x 3 lifts, min margin 5.071e-05; kappa(5) >= 0.083241
