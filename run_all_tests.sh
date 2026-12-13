@@ -45,4 +45,6 @@ run python3 src/test_classes_qx1.py 3                     # 結果 21（q = 3）
 run python3 src/test_wieferich_qx1.py 20000             # 結果 22
 run python3 src/test_composite_q_obstruction.py 300      # 結果 23(B)
 run python3 src/test_class_counting.py                  # 結果 24
+run python3 src/test_fivex_tree.py                      # 結果 25
+run python3 src/fivex_tree_certify.py 4 38/100           # 結果 25 證書
 echo "ALL TESTS PASSED"

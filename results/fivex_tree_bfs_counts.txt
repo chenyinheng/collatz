@@ -1,0 +1,4 @@
+X=1e+06 live<=X: 224  log/logX=0.3917
+X=1e+08 live<=X: 4808  log/logX=0.4602
+X=1e+10 live<=X: 97279  log/logX=0.4988
+X=1e+12 live<=X: 1938609  log/logX=0.5240

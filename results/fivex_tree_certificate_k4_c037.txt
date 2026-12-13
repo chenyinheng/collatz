@@ -1,0 +1,2 @@
+float growth 1.028730
+CERTIFIED k=4 c=37/100: 500 types x 5 lifts, min margin 7.535e-04; kappa(19) >= 0.082621
