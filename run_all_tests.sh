@@ -38,4 +38,5 @@ run python3 src/rate_Sk.py 1000                        # 結果 17
 run ./src/rate_Sk.bin 10000                             # 結果 17（應為 9483.0388797…）
 run python3 src/test_cycle_lemma_Sk.py                  # 結果 17(e)
 run python3 src/test_classes_prime.py                    # 結果 18
+run python3 src/test_classes_all_moduli.py quick          # 結果 19（N = 7）
 echo "ALL TESTS PASSED"

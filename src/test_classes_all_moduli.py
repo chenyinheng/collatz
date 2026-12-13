@@ -90,12 +90,26 @@ def construct(N, k, j, r, y, z, Gmax=40):
         E0 = e0 + Q*((L - e0)//Q + 1)
         # DP over Z/N
         inv3A = pow(pow(3, A, N), -1, N)
-        reach = {}
-        for choice in itertools.product((0, 1), repeat=G) if G <= 14 else []:
-            W = word(list(choice))
-            v = (pow(2, E0, N) - c_of(W)) * inv3A % N
-            reach.setdefault(v, choice)
-            if z % N in reach: break
+        # 各 gadget 兩個變體對 c(W) mod N 的貢獻（3^{之後的 1 個數}·2^{位置}）
+        cw = c_of(w) * pow(3, A - sum(w), N) % N
+        contrib = []; S = len(w)
+        for (vars_, win), e in zip(layouts, e_after):
+            opts = []
+            for xs in vars_:
+                cnt_after = len(xs)
+                val = 0
+                for idx, x in enumerate(xs):
+                    val += pow(3, e + (len(xs) - 1 - idx), N) * pow(2, S + x, N)
+                opts.append(val % N)
+            contrib.append(opts); S += win
+        reach = {cw % N: []}
+        for opts in contrib:
+            new = {}
+            for v, ch in reach.items():
+                for b in (0, 1):
+                    new.setdefault((v + opts[b]) % N, ch + [b])
+            reach = new
+        reach = {(pow(2, E0, N) - v) * inv3A % N: ch for v, ch in reach.items()}
         if z % N in reach:
             W = word(list(reach[z % N])); c = c_of(W)
             assert c % M3 == c0, "gadget not 3-adically neutral"
