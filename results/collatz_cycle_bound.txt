@@ -1,0 +1,12 @@
+E=40 dps=200: smallest p/q in (log2 3, log2(3+1/M)] = 17087915/10781274; SB steps 102
+E=40 dps=400: smallest p/q in (log2 3, log2(3+1/M)] = 17087915/10781274; SB steps 102
+  => k >= 10781274, total length k+l >= 27869189
+E=60 dps=200: smallest p/q in (log2 3, log2(3+1/M)] = 630138897/397573379; SB steps 111
+E=60 dps=400: smallest p/q in (log2 3, log2(3+1/M)] = 630138897/397573379; SB steps 111
+  => k >= 397573379, total length k+l >= 1027712276
+E=68 dps=200: smallest p/q in (log2 3, log2(3+1/M)] = 114208327604/72057431991; SB steps 137
+E=68 dps=400: smallest p/q in (log2 3, log2(3+1/M)] = 114208327604/72057431991; SB steps 137
+  => k >= 72057431991, total length k+l >= 186265759595
+E=71 dps=200: smallest p/q in (log2 3, log2(3+1/M)] = 114208327604/72057431991; SB steps 137
+E=71 dps=400: smallest p/q in (log2 3, log2(3+1/M)] = 114208327604/72057431991; SB steps 137
+  => k >= 72057431991, total length k+l >= 186265759595
