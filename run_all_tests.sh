@@ -37,4 +37,5 @@ run bash -c "./src/cycles_5x1.bin 11 2>/dev/null | sort > /tmp/c5a.txt; ./src/cy
 run python3 src/rate_Sk.py 1000                        # 結果 17
 run ./src/rate_Sk.bin 10000                             # 結果 17（應為 9483.0388797…）
 run python3 src/test_cycle_lemma_Sk.py                  # 結果 17(e)
+run python3 src/test_classes_prime.py                    # 結果 18
 echo "ALL TESTS PASSED"
