@@ -9,6 +9,7 @@ gcc -O3 -fopenmp -o src/verify_3xm1.bin src/verify_3xm1.c
 gcc -O2 -o src/cycles_3xd.bin src/cycles_3xd.c
 gcc -O2 -o src/cycles_5x1.bin src/cycles_5x1.c
 gcc -O2 -o src/cycles_5x1_mitm.bin src/cycles_5x1_mitm.c
+gcc -O2 -frounding-math -o src/rate_Sk.bin src/rate_Sk.c -lm
 run() { echo "== $*"; "$@" | tail -3; }
 run python3 src/test_cyclebound.py                      # 結果 1
 run python3 src/certify_cycle_bound.py                  # 結果 1, 3
@@ -33,4 +34,6 @@ run python3 src/test_classes_2k3j.py                    # 結果 14'
 run python3 src/fivex_density.py                        # 結果 15
 run python3 src/fivex_limit.py                          # 結果 15′
 run bash -c "./src/cycles_5x1.bin 11 2>/dev/null | sort > /tmp/c5a.txt; ./src/cycles_5x1_mitm.bin 1 11 | sort > /tmp/c5b.txt; diff /tmp/c5a.txt /tmp/c5b.txt && python3 src/verify_cycles_5x1.py /tmp/c5b.txt"   # 結果 16
+run python3 src/rate_Sk.py 1000                        # 結果 17
+run ./src/rate_Sk.bin 10000                             # 結果 17（應為 9483.0388797…）
 echo "ALL TESTS PASSED"
