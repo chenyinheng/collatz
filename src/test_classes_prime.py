@@ -96,3 +96,18 @@ def check(p, k, j):
     print(f"p={p} k={k} j={j}: all {cnt} classes ok")
 for p, k, j in [(5,2,1),(5,1,2),(11,1,1),(17,1,1),(23,2,1),(31,1,1),(41,1,0)]:
     check(p, k, j)
+# 合數模數 N（定理 18 的推廣：N 與 6 互質，每個質因數都不被排除）：25、55、85、121、5·11·17
+# 程式中的 p 參數即 N；ordmod(2, N) 與 pow(3, -1, N) 對合數同樣有效
+# 另檢查和集引理的推廣：Y 含兩個差為單位的元素時 |X+Y| ≥ min(N, |X|+1)
+import math
+for _ in range(3000):
+    N = random.choice([25, 35, 55, 77, 85, 121])
+    X = set(random.sample(range(N), random.randint(1, N)))
+    y1 = random.randrange(N)
+    d = random.choice([u for u in range(1, N) if math.gcd(u, N) == 1])
+    Y = {y1, (y1+d) % N} | set(random.sample(range(N), random.randint(0, 3)))
+    S = {(x+y) % N for x in X for y in Y}
+    assert len(S) >= min(N, len(X)+1)
+print("generalized sumset lemma ok")
+for N, k, j in [(25,1,1),(55,1,0),(85,1,0),(121,0,1),(935,0,0)]:
+    check(N, k, j)
