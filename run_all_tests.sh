@@ -28,4 +28,5 @@ run python3 src/test_density.py                         # 結果 12
 run python3 src/test_2adic.py                           # 結果 13
 run python3 src/test_classes_reach1.py                  # 結果 14
 run python3 src/test_classes_2k3j.py                    # 結果 14'
+run python3 src/fivex_density.py                        # 結果 15
 echo "ALL TESTS PASSED"
