@@ -1,0 +1,129 @@
+"""定理 19 的測試：模任意 M = 2^k 3^j N（gcd(N,6)=1）的每個類都含到達 1 的數。
+構造：W = w · (gadget 序列)，gadget 依 N 的質因數輪流放置：
+  型 I（ord_p(2) ∤ 2·3^∞）：一個 1，位於 S 或 S+Q（Q = 2·3^{A+j−1}）。
+  型 II（ord_p(2) | 2·3^β）：兩個 1，變體 0 在 (S+x2, S+x3)，變體 1 在 (S+x2', S+x3')，
+     x2 = 1, x2' = 0, 2^{x3} ≡ a (mod 3^{β+1})，a = 1+3s 使 χ(a)+3 ≠ χ(a+3) (mod p)，
+     2^{x3'} ≡ 2^{x3} + 3 (mod 3^{m})，m = max(A+j−e, β+1)，e = gadget 之後的 1 個數。
+E ≡ e0 (mod Q)，2^E ≡ c(W) + 3^A y (mod 3^{A+j})。所有變體的 c(W) mod 3^{A+j} 相同。
+直接模擬驗證 n ≡ 目標、parity 字 = W、U^L(n) = 2^{E−L}。"""
+import math, itertools, sys
+def U(x): return x//2 if x % 2 == 0 else (3*x+1)//2
+def ordmod(g, m):
+    x, e = g % m, 1
+    while x != 1: x = x*g % m; e += 1
+    return e
+def factor(n):
+    f, p = [], 5
+    while n > 1:
+        while n % p == 0:
+            if p not in f: f.append(p)
+            n //= p
+        p += 2
+    return f
+def dlog2(u, mod3):  # 2^x ≡ u (mod mod3)，x ∈ [0, φ)
+    phi = 2*mod3//3; x, v = 0, 1
+    while v != u % mod3:
+        v = v*2 % mod3; x += 1
+        assert x <= phi
+    return x
+def parity_word(r, k):
+    w, x = [], r
+    for _ in range(k): w.append(x & 1); x = U(x)
+    return w
+def c_of(W):
+    c = 0
+    for i, b in enumerate(W):
+        if b: c = 3*c + 2**i
+    return c
+def typeII_params(p):
+    o = ordmod(2, p); beta = 0
+    while (2*3**beta) % o: beta += 1
+    m0 = 3**(beta+1)
+    chi = lambda u: pow(2, dlog2(u, m0), p)
+    for s in range(3**beta):
+        a = 1 + 3*s
+        if (chi(a) + 3 - chi(a+3)) % p != 0:
+            return beta, a
+    raise AssertionError("no gadget (should be impossible)")
+def build(N, k, j, r, G):
+    """G 個 gadget（輪流取 N 的質因數）。回傳 (w, gadgets 描述, A, Q)。"""
+    primes = factor(N)
+    kinds = []
+    for g in range(G):
+        p = primes[g % len(primes)]
+        o = ordmod(2, p)
+        excluded = (2*3**60) % o == 0
+        kinds.append(('II', p, typeII_params(p)) if excluded else ('I', p, None))
+    w = parity_word(r, k); a = sum(w)
+    A = a + sum(2 if kd[0] == 'II' else 1 for kd in kinds)
+    return w, kinds, A
+def construct(N, k, j, r, y, z, Gmax=40):
+    for G in range(1, Gmax+1):
+        w, kinds, A = build(N, k, j, r, G)
+        Q = 2*3**(A+j-1); M3 = 3**(A+j)
+        # 由後往前算 e（gadget 之後的 1 個數），並決定每個 gadget 的相對位置
+        e_after = []; e = 0
+        for kd in reversed(kinds):
+            e_after.append(e); e += (2 if kd[0] == 'II' else 1)
+        e_after.reverse()
+        layouts = []  # 每個 gadget：(兩個變體的相對位置列表, 視窗長度)
+        for kd, e in zip(kinds, e_after):
+            if kd[0] == 'I':
+                layouts.append(([[0], [Q]], 2*Q))
+            else:
+                beta, a = kd[2]; P = 2*3**beta
+                m = max(A + j - e, beta + 1); mod = 3**m
+                x3 = dlog2(a, 3**(beta+1)) + P          # 2^{x3} ≡ a (mod 3^{β+1})，x3 ≥ P > 1
+                t = dlog2((pow(2, x3, mod) + 3) % mod, mod)
+                per = 2*3**(m-1)
+                x3p = t + per*((2*P - t)//per + 1)      # ≥ 2P
+                layouts.append(([[1, x3], [0, x3p]], x3p + 1))
+        def word(choice):
+            W = list(w); S = len(w)
+            for (vars_, win), ch in zip(layouts, choice):
+                seg = [0]*win
+                for x in vars_[ch]: seg[x] = 1
+                W += seg; S += win
+            return W
+        W0 = word([0]*G); L = len(W0); c0 = c_of(W0) % M3
+        e0 = dlog2((c0 + 3**A * y) % M3, M3)
+        E0 = e0 + Q*((L - e0)//Q + 1)
+        # DP over Z/N
+        inv3A = pow(pow(3, A, N), -1, N)
+        reach = {}
+        for choice in itertools.product((0, 1), repeat=G) if G <= 14 else []:
+            W = word(list(choice))
+            v = (pow(2, E0, N) - c_of(W)) * inv3A % N
+            reach.setdefault(v, choice)
+            if z % N in reach: break
+        if z % N in reach:
+            W = word(list(reach[z % N])); c = c_of(W)
+            assert c % M3 == c0, "gadget not 3-adically neutral"
+            E = E0
+            while 2**E <= c: E += Q*ordmod(pow(2, Q, N), N) if N > 1 else Q
+            n = (2**E - c) // 3**A
+            assert 3**A * n == 2**E - c and n > 0
+            return n, W, E
+    return None
+def check(N, k, j):
+    cnt = 0
+    for r in range(2**k):
+        for y in range(3**j):
+            for z in range(N):
+                res = construct(N, k, j, r, y, z)
+                assert res is not None, (N, k, j, r, y, z)
+                n, W, E = res
+                assert n % 2**k == r and n % 3**j == y and n % N == z
+                x = n
+                for bit in W:
+                    assert (x & 1) == bit; x = U(x)
+                assert x == 2**(E - len(W))
+                cnt += 1
+    print(f"N={N} k={k} j={j}: all {cnt} classes ok")
+# gadget 存在性：所有 p < 10^8 中被排除的質數
+for p in [7, 19, 73, 163, 487, 1459, 2593, 17497, 39367, 52489, 71119, 80191, 87211, 97687, 135433, 139483, 209953, 262657, 379081, 472393]:
+    beta, a = typeII_params(p)
+print("type II gadget parameters found for excluded primes < 5*10^5")
+NS = [(7,1,1),(7,2,0),(19,1,0),(49,0,1),(35,1,0),(73,0,0),(133,0,0)] if len(sys.argv) < 2 else [(7,1,1),(7,2,0)]
+for N, k, j in NS:
+    check(N, k, j)
