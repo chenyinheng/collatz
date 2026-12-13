@@ -1,0 +1,5 @@
+N=10825000000 bad=0 err=0 max_tau=447
+
+real	0m33.209s
+user	2m11.783s
+sys	0m0.004s
