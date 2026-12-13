@@ -1,0 +1,13 @@
+h= 1 |R_h|=     1 |A_h|=2 density=0.66667 max c/2^j so far=0.50
+h= 2 |R_h|=     3 |A_h|=5 density=0.55556 max c/2^j so far=1.25
+h= 3 |R_h|=     4 |A_h|=15 density=0.55556 max c/2^j so far=2.38
+h= 4 |R_h|=    11 |A_h|=44 density=0.54321 max c/2^j so far=4.06
+h= 5 |R_h|=    16 |A_h|=132 density=0.54321 max c/2^j so far=6.59
+h= 6 |R_h|=    57 |A_h|=394 density=0.54047 max c/2^j so far=10.39
+h= 7 |R_h|=   206 |A_h|=1174 density=0.53681 max c/2^j so far=16.09
+h= 8 |R_h|=   325 |A_h|=3522 density=0.53681 max c/2^j so far=24.63
+h= 9 |R_h|=  1215 |A_h|=10538 density=0.53539 max c/2^j so far=37.44
+h=10 |R_h|=  1915 |A_h|=31614 density=0.53539 max c/2^j so far=56.67
+h=11 |R_h|=  7317 |A_h|=94718 density=0.53469 max c/2^j so far=85.50
+h=12 |R_h|= 27469 |A_h|=283552 density=0.53355 max c/2^j so far=128.75
+h=13 |R_h|= 44802 |A_h|=850656 density=0.53355 max c/2^j so far=193.62
