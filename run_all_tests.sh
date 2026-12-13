@@ -31,5 +31,6 @@ run python3 src/test_2adic.py                           # 結果 13
 run python3 src/test_classes_reach1.py                  # 結果 14
 run python3 src/test_classes_2k3j.py                    # 結果 14'
 run python3 src/fivex_density.py                        # 結果 15
+run python3 src/fivex_limit.py                          # 結果 15′
 run bash -c "./src/cycles_5x1.bin 11 2>/dev/null | sort > /tmp/c5a.txt; ./src/cycles_5x1_mitm.bin 1 11 | sort > /tmp/c5b.txt; diff /tmp/c5a.txt /tmp/c5b.txt && python3 src/verify_cycles_5x1.py /tmp/c5b.txt"   # 結果 16
 echo "ALL TESTS PASSED"
