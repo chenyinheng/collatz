@@ -1,0 +1,17 @@
+N=5 k=1 j=1 r=0 y=0: G=3, L=325, A=3, Q=54, log2 K=379.2; 5 classes x 100 targets m: all ok, injective
+N=5 k=1 j=1 r=0 y=1: G=3, L=325, A=3, Q=54, log2 K=379.2; 5 classes x 100 targets m: all ok, injective
+N=5 k=1 j=1 r=0 y=2: G=3, L=325, A=3, Q=54, log2 K=379.2; 5 classes x 100 targets m: all ok, injective
+N=5 k=1 j=1 r=1 y=0: G=3, L=973, A=4, Q=162, log2 K=1135.7; 5 classes x 100 targets m: all ok, injective
+N=5 k=1 j=1 r=1 y=1: G=3, L=973, A=4, Q=162, log2 K=1135.7; 5 classes x 100 targets m: all ok, injective
+N=5 k=1 j=1 r=1 y=2: G=3, L=973, A=4, Q=162, log2 K=1135.7; 5 classes x 100 targets m: all ok, injective
+M=30: 3000 (class, m) pairs ok
+N=7 k=1 j=1 r=0 y=0: G=3, L=1330, A=6, Q=1458, log2 K=2789.5; 7 classes x 100 targets m: all ok, injective
+N=7 k=1 j=1 r=0 y=1: G=3, L=1330, A=6, Q=1458, log2 K=2789.5; 7 classes x 100 targets m: all ok, injective
+N=7 k=1 j=1 r=0 y=2: G=3, L=1330, A=6, Q=1458, log2 K=2789.5; 7 classes x 100 targets m: all ok, injective
+N=7 k=1 j=1 r=1 y=0: G=3, L=4282, A=7, Q=4374, log2 K=8657.9; 7 classes x 100 targets m: all ok, injective
+N=7 k=1 j=1 r=1 y=1: G=3, L=4282, A=7, Q=4374, log2 K=8657.9; 7 classes x 100 targets m: all ok, injective
+N=7 k=1 j=1 r=1 y=2: G=3, L=4282, A=7, Q=4374, log2 K=8657.9; 7 classes x 100 targets m: all ok, injective
+M=42: 4200 (class, m) pairs ok
+N=11 k=1 j=0 r=0 y=0: G=5, L=1621, A=5, Q=162, log2 K=1784.1; 11 classes x 100 targets m: all ok, injective
+N=11 k=1 j=0 r=1 y=0: G=4, L=1297, A=5, Q=162, log2 K=1460.1; 11 classes x 100 targets m: all ok, injective
+M=22: 2200 (class, m) pairs ok
