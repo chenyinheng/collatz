@@ -1,0 +1,5 @@
+K=17087914: rigorous max B_j <= 1.476862e+12 (at j=16911664); < 2^41: True
+
+real	5m38.225s
+user	4m31.137s
+sys	0m0.121s
