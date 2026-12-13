@@ -38,7 +38,7 @@ if __name__ == "__main__":
     sys.path.insert(0, "src")
     from cyclebound import make_iv_cmps
     import cyclebound
-    for E in (40, 71):
+    for E in (40, 68, 71):
         # 重跑 SB 下降並抓最後的 L、R
         A, B = make_iv_cmps(1, 2**E + 1, dps=300)
         p0, q0, p1, q1 = 1, 1, 1, 0

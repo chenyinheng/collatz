@@ -13,4 +13,12 @@ ln2 width 3.4492551922118447e-60  ln3 width 3.4492551922118447e-60
   [OK] m < beta  : p ln2 < q ln(3+1/M)
   [OK] beta < R  : q1 ln(3+1/M) < p1 ln2
   [OK] q*(beta-alpha) < 1 (so p = ceil(q alpha))
+CERTIFIED E=68: L=103768467013/65470613321, R=10439860591/6586818670, mediant=114208327604/72057431991 => k >= 72057431991, l >= 114208327604
+ln2 width 3.4492551922118447e-60  ln3 width 3.4492551922118447e-60
+  [OK] det p1*q0 - p0*q1 == 1
+  [OK] L < alpha : p0 ln2 < q0 ln3
+  [OK] alpha < m : q ln3 < p ln2
+  [OK] m < beta  : p ln2 < q ln(3+1/M)
+  [OK] beta < R  : q1 ln(3+1/M) < p1 ln2
+  [OK] q*(beta-alpha) < 1 (so p = ceil(q alpha))
 CERTIFIED E=71: L=103768467013/65470613321, R=10439860591/6586818670, mediant=114208327604/72057431991 => k >= 72057431991, l >= 114208327604
