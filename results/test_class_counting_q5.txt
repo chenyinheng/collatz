@@ -10,3 +10,6 @@ N=3 k=1 j=1 r=1 y=3: G=2, L=5187, A=5, Q=12500, log2 K<=17701; 3 classes x 80 ta
 N=3 k=1 j=1 r=1 y=4: G=2, L=5187, A=5, Q=12500, log2 K<=17701; 3 classes x 80 targets m: all ok, injective
 M=30: 2400 (class, m) pairs ok
 N=7 k=1 j=0 r=0 y=0: G=3, L=601, A=3, Q=100, log2 K<=709; 7 classes x 80 targets m: all ok, injective
+N=7 k=1 j=0 r=1 y=0: G=4, L=20001, A=5, Q=2500, log2 K<=22515; 7 classes x 80 targets m: all ok, injective
+M=14: 1120 (class, m) pairs ok
+EXIT 0

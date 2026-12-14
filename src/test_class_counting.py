@@ -83,5 +83,8 @@ def run(N, k, j, B):
                   f"{N} classes x {len(live)} targets m: all ok, injective")
     print(f"M={M}: {tot} (class, m) pairs ok")
 
-for N, k, j, B in [(5, 1, 1, 300), (7, 1, 1, 300), (11, 1, 0, 300), (35, 0, 0, 100)]:
+CASES = [(5, 1, 1, 300), (7, 1, 1, 300), (11, 1, 0, 300), (35, 0, 0, 100)]
+if len(sys.argv) > 1:  # optional: a single case N k j B
+    CASES = [tuple(map(int, sys.argv[1:5]))]
+for N, k, j, B in CASES:
     run(N, k, j, B)
